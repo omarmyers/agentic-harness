@@ -15,7 +15,7 @@ The repo is a Claude Code [plugin marketplace](https://code.claude.com/docs/en/p
 On a new machine, with Claude Code and git installed:
 
 ```bash
-git clone https://github.com/<you>/ai-harness.git ~/projects/ai-harness
+git clone https://github.com/omarmyers/ai-harness.git ~/projects/ai-harness
 cd ~/projects/ai-harness
 ./install.sh
 ```
