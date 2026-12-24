@@ -1,0 +1,22 @@
+{
+  "name": "ai-harness",
+  "owner": { "name": "Omar Myers" },
+  "description": "Personal Claude Code agents and skills, installable on any machine or project.",
+  "plugins": [
+    {
+      "name": "dev-team",
+      "source": "./plugins/dev-team",
+      "description": "Project manager, implementer and code reviewer agents that hand work to each other through specs and pull requests."
+    },
+    {
+      "name": "mentor",
+      "source": "./plugins/mentor",
+      "description": "Learning coach that debriefs finished work and tracks progress toward a mid-level developer role."
+    },
+    {
+      "name": "toolbox",
+      "source": "./plugins/toolbox",
+      "description": "General-purpose skills, including one that saves new skills into this repo."
+    }
+  ]
+}
