@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install ai-harness plugins for this user or for one project.
+# Install agentic-harness plugins for this user or for one project.
 set -euo pipefail
 
 usage() {
@@ -73,10 +73,10 @@ if [ -n "$project" ]; then
 fi
 
 claude plugin marketplace add "$source" --scope "$scope"
-claude plugin marketplace update ai-harness
+claude plugin marketplace update agentic-harness
 for plugin in "${plugins[@]}"; do
-  claude plugin install "$plugin@ai-harness" --scope "$scope"
-  claude plugin update "$plugin@ai-harness" --scope "$scope"
+  claude plugin install "$plugin@agentic-harness" --scope "$scope"
+  claude plugin update "$plugin@agentic-harness" --scope "$scope"
 done
 
 if $with_ci; then

@@ -1,5 +1,5 @@
 {
-  "name": "ai-harness",
+  "name": "agentic-harness",
   "owner": { "name": "Omar Myers" },
   "description": "Personal Claude Code agents and skills, installable on any machine or project.",
   "plugins": [

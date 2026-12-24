@@ -1,6 +1,6 @@
 ---
 name: save-skill
-description: Save a new or existing skill or agent into the ai-harness repo so it can be installed on other machines and projects. Use when the user wants to keep, store or share a workflow, prompt or skill they made.
+description: Save a new or existing skill or agent into the agentic-harness repo so it can be installed on other machines and projects. Use when the user wants to keep, store or share a workflow, prompt or skill they made.
 argument-hint: "[skill path or description]"
 ---
 
@@ -8,7 +8,7 @@ argument-hint: "[skill path or description]"
 
 What to save: $ARGUMENTS
 
-1. **Find the harness clone.** Use `$AI_HARNESS_DIR`, or `~/projects/ai-harness`. Check that it has `.claude-plugin/marketplace.json` with the name `ai-harness`; if not, ask where it is. The copy under `~/.claude/plugins/` is a cache, so never edit that one.
+1. **Find the harness clone.** Use `$AGENTIC_HARNESS_DIR`, or `~/projects/agentic-harness`. Check that it has `.claude-plugin/marketplace.json` with the name `agentic-harness`; if not, ask where it is. The copy under `~/.claude/plugins/` is a cache, so never edit that one.
 2. **Get up to date.** If the clone has a remote and no uncommitted changes, run `git pull --ff-only`.
 3. **Choose the plugin.** Use `dev-team` for the plan, build and review workflow, `mentor` for learning, and `toolbox` for everything else. Suggest a new plugin only when the skill should be installable on its own. A new plugin needs its own `.claude-plugin/plugin.json` and an entry in `marketplace.json`.
 4. **Check for overlap** with existing skills. Prefer improving one to adding a near-duplicate.

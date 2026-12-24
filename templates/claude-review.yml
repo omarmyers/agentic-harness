@@ -1,5 +1,5 @@
 # AI code review on every pull request.
-# Installed by ai-harness: ./install.sh --project <dir> --with-ci
+# Installed by agentic-harness: ./install.sh --project <dir> --with-ci
 #
 # Needs, once per repository:
 #   - the Claude GitHub App: https://github.com/apps/claude
@@ -38,7 +38,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           plugin_marketplaces: "https://github.com/__HARNESS_REPO__.git"
-          plugins: "dev-team@ai-harness"
+          plugins: "dev-team@agentic-harness"
           prompt: "/dev-team:review-pr ${{ github.event.pull_request.number }} --comment"
           # Read and comment only: nothing here can run the PR's code.
           claude_args: |
