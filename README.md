@@ -6,7 +6,7 @@ The repo is a Claude Code [plugin marketplace](https://code.claude.com/docs/en/p
 
 | Plugin | What it contains |
 | --- | --- |
-| `dev-team` | `pm`, `implementer` and `reviewer` agents; `plan-feature`, `backlog`, `next-task`, `review-pr` and `ci-cd` skills |
+| `dev-team` | `pm`, `implementer` and `reviewer` agents; `plan-feature`, `backlog`, `next-task`, `debug`, `review-pr` and `ci-cd` skills |
 | `mentor` | `mentor` agent; `debrief` and `check-in` skills |
 | `toolbox` | `save-skill`, plus any general skills added later |
 
@@ -44,6 +44,7 @@ The agents also work on their own, which suits small changes:
 - `Use the dev-team:implementer agent to <change>`
 - `Use the dev-team:reviewer agent on this branch`
 - `Use the dev-team:implementer agent to fix the failing checks on PR 12`
+- `/dev-team:debug <what is going wrong>`, or add `--coach` to be guided to the cause yourself
 
 `/mentor:check-in` covers progress, quizzes, interview practice, and comparing yourself with a job posting.
 
@@ -77,3 +78,7 @@ plugins/<plugin>/agents/<agent-name>.md
 Run `./scripts/validate.sh`, commit and push. Then run `./install.sh` on your other machines.
 
 Plugins leave out `version` on purpose, so that every commit counts as an update. The validator warns about this, which is fine.
+
+## Credits
+
+The debugging, testing and review-response guidance is adapted from ideas in [Superpowers](https://github.com/obra/superpowers) by Jesse Vincent (MIT).

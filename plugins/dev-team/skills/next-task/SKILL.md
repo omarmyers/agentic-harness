@@ -33,7 +33,7 @@ If it reports a problem with the requirements, bring that to the user. Don't inv
 
 Start the `dev-team:reviewer` agent on the pull request with the issue number and spec path. Don't pass on the implementer's reasoning, so that the review stays independent.
 
-- **Blocking findings:** send them to the implementer to fix on the same branch, then have the reviewer check again. Allow two rounds of fixes. If anything is still blocking, stop and let the user decide.
+- **Blocking findings:** send them to the implementer to fix on the same branch, then have the reviewer check again. If the implementer disputes a finding, give the reviewer its evidence. If they still disagree, let the user decide. Allow two rounds of fixes. If anything is still blocking, stop and let the user decide.
 - **Suggestions:** list them for the user instead of acting on them.
 
 Then look at `gh pr checks`. If a check failed because of this change, have the implementer fix it with the `dev-team:ci-cd` skill, and count that as a round. If the repo has no checks, say so.
