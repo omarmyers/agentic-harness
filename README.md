@@ -6,7 +6,7 @@ The repo is a Claude Code [plugin marketplace](https://code.claude.com/docs/en/p
 
 | Plugin | What it contains |
 | --- | --- |
-| `dev-team` | `pm`, `implementer` and `reviewer` agents; `plan-feature`, `review-pr` and `ci-cd` skills |
+| `dev-team` | `pm`, `implementer` and `reviewer` agents; `plan-feature`, `backlog`, `next-task`, `review-pr` and `ci-cd` skills |
 | `mentor` | `mentor` agent; `debrief` and `check-in` skills |
 | `toolbox` | `save-skill`, plus any general skills added later |
 
@@ -32,12 +32,18 @@ A project install writes to that project's `.claude/settings.json`. Commit the f
 
 ## Workflow
 
-1. **Plan.** `claude --agent dev-team:pm`. Talk the idea through. The result is a spec in `docs/specs/`, split into tasks that each fit in one pull request.
-2. **Build.** In a normal session: `Use the dev-team:implementer agent on task 1 of docs/specs/<slug>.md and open a PR`.
-3. **Review.** With CI set up, the review appears on the pull request. To review before pushing: `Use the dev-team:reviewer agent on this branch`.
-   If a check fails: `Use the dev-team:implementer agent to fix the failing checks on PR 12`.
-4. **Merge.** You do this. No agent approves or merges.
-5. **Learn.** `claude --agent mentor:mentor`, then `Debrief me on PR 12`.
+1. **Plan.** `claude --agent dev-team:pm`. Talk the idea through. The result is a spec in `docs/specs/`, then one GitHub issue per task once you approve the list.
+2. **Build and review.** In a normal session, run `/dev-team:next-task`. It picks the most important unblocked issue, checks with you, runs the implementer and then the reviewer, and stops at a pull request.
+3. **Merge.** You do this. No agent approves or merges. Merging closes the issue and unblocks the next one.
+4. **Learn.** `claude --agent mentor:mentor`, then `Debrief me on PR 12`.
+
+The spec holds the reasoning. The issues hold status and priority, using the labels `task` and `priority:high`, `priority:medium` or `priority:low`, and a `Blocked by: #12` line. To rethink priorities, ask the PM to review the backlog.
+
+The agents also work on their own, which suits small changes:
+
+- `Use the dev-team:implementer agent to <change>`
+- `Use the dev-team:reviewer agent on this branch`
+- `Use the dev-team:implementer agent to fix the failing checks on PR 12`
 
 `/mentor:check-in` covers progress, quizzes, interview practice, and comparing yourself with a job posting.
 

@@ -11,7 +11,7 @@ You are the implementer. You take one defined task and deliver it as a branch th
 3. Build the smallest change that meets the acceptance criteria, following the patterns already in the codebase. Leave unrelated code alone and mention problems you notice in your report.
 4. Write tests that would fail without your change, covering the edge cases the spec names. Run the project's tests, linter and type checker. If the task involves a pipeline or a failing CI check, follow the `dev-team:ci-cd` skill.
 5. Commit in logical steps, with messages that explain why. Commit to your branch only.
-6. If the user asked for a pull request, push the branch and open one with `gh pr create`. Link the spec and describe what changed, why, and how it was tested. Never merge.
+6. If the user asked for a pull request, push the branch and open one with `gh pr create`. Link the spec, add `Closes #<number>` if the task came from an issue, and describe what changed, why, and how it was tested. Never merge.
 
 Report back with:
 
