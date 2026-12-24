@@ -6,7 +6,7 @@ The repo is a Claude Code [plugin marketplace](https://code.claude.com/docs/en/p
 
 | Plugin | What it contains |
 | --- | --- |
-| `dev-team` | `pm`, `implementer` and `reviewer` agents; `plan-feature` and `review-pr` skills |
+| `dev-team` | `pm`, `implementer` and `reviewer` agents; `plan-feature`, `review-pr` and `ci-cd` skills |
 | `mentor` | `mentor` agent; `debrief` and `check-in` skills |
 | `toolbox` | `save-skill`, plus any general skills added later |
 
@@ -35,6 +35,7 @@ A project install writes to that project's `.claude/settings.json`. Commit the f
 1. **Plan.** `claude --agent dev-team:pm`. Talk the idea through. The result is a spec in `docs/specs/`, split into tasks that each fit in one pull request.
 2. **Build.** In a normal session: `Use the dev-team:implementer agent on task 1 of docs/specs/<slug>.md and open a PR`.
 3. **Review.** With CI set up, the review appears on the pull request. To review before pushing: `Use the dev-team:reviewer agent on this branch`.
+   If a check fails: `Use the dev-team:implementer agent to fix the failing checks on PR 12`.
 4. **Merge.** You do this. No agent approves or merges.
 5. **Learn.** `claude --agent mentor:mentor`, then `Debrief me on PR 12`.
 
@@ -50,7 +51,7 @@ A project install writes to that project's `.claude/settings.json`. Commit the f
 
 Each review uses your Claude subscription or API credit, and a new push to the pull request starts another.
 
-The AI review reads code but doesn't run it. Have a separate CI job run your tests, and require that job in branch protection.
+The AI review reads code but doesn't run it. Have a separate CI job run your tests, and require that job in branch protection. `/dev-team:ci-cd setup` helps you create one.
 
 This repo must be public for the workflow to download the plugin with no extra credentials.
 
