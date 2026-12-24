@@ -37,7 +37,7 @@ A project install writes to that project's `.claude/settings.json`. Commit the f
 3. **Merge.** You do this. No agent approves or merges. Merging closes the issue and unblocks the next one.
 4. **Learn.** `claude --agent mentor:mentor`, then `Debrief me on PR 12`.
 
-The spec holds the reasoning. The issues hold status and priority, using the labels `task` and `priority:high`, `priority:medium` or `priority:low`, and a `Blocked by: #12` line. To rethink priorities, ask the PM to review the backlog.
+The spec holds the reasoning. The issues hold status and priority, using the labels `task` and `priority:high`, `priority:medium` or `priority:low`, and a `Blocked by: #12` line. Versions are milestones such as `v0.1`, and `next-task` finishes the current one before it starts the next. To rethink priorities, ask the PM to review the backlog.
 
 The agents also work on their own, which suits small changes:
 

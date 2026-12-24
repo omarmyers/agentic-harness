@@ -14,9 +14,11 @@ You coordinate. The implementer writes the code and the reviewer judges it, so d
 ## 1. Choose
 
 - Check that the working tree is clean, then switch to the default branch and pull. If it isn't clean, stop and ask.
-- List the candidates: `gh issue list --label task --state open --limit 200 --json number,title,labels,body,author`.
+- List the candidates: `gh issue list --label task --state open --limit 200 --json number,title,labels,body,author,milestone`.
 - Skip an issue if any issue on its `Blocked by` line is still open, or if an open pull request already covers it (`gh pr list --json number,title,body,closingIssuesReferences`).
-- Take the highest `priority:` label, then the lowest number.
+- Stay within the current version: the open milestone with the earliest due date, or with the lowest version number if they have no due dates. Issues without a milestone come after it.
+- Among those, take the highest `priority:` label, then the lowest number.
+- If nothing in the current version is available, say why and ask before taking work from outside it. Mention any `priority:high` issue you passed over because of its version.
 - Tell the user which issue you picked, why, and what is waiting behind it. **Wait for them to confirm** unless they named the issue themselves. If they named a blocked one, say what blocks it and ask.
 
 If nothing is available, say what is blocking the rest and stop.
